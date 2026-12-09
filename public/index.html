@@ -1,33 +1,132 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebProxy X</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--panel2:#1c2942;--line:#2b3b59;--muted:#a8b5cc;--accent:#7c9cff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17264a 0,#0b1020 55%);color:#f5f7ff;font:15px/1.5 system-ui,Segoe UI,Arial}
-header{padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;background:#0b1020dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
-.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--accent)}nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:10px 14px;border-radius:11px;cursor:pointer;text-decoration:none;font:inherit}button.active,button:hover,.btn:hover{border-color:var(--accent);background:#26395e}
-main{max-width:1120px;margin:auto;padding:28px 18px 60px}.hero{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#182849,#121a2c);margin-bottom:22px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 5px}.muted{color:var(--muted)}.searchrow{display:flex;gap:9px;margin-top:18px}.searchrow input,.urlrow input{min-width:0;flex:1;background:#0b1324;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font:inherit}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.sectionhead h2{margin:0;font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.game{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:15px;display:flex;flex-direction:column;min-height:150px}.emoji{font-size:27px}.game h3{margin:8px 0 2px;font-size:16px}.game p{margin:0 0 13px;color:var(--muted);font-size:13px;flex:1}.game a{display:inline-block;text-align:center;background:#26395e;border:1px solid #3c5480;padding:8px 10px;border-radius:9px;color:white;text-decoration:none}.game a:hover{background:#334d7d}.browser{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;margin-top:20px}.urlrow{display:flex;gap:8px}.notice{font-size:13px;color:var(--muted);margin-top:10px}.hidden{display:none!important}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.searchrow,.urlrow{flex-direction:column}.searchrow button,.urlrow button{width:100%}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17264a 0,#0b1020 55%);color:#f5f7ff;font:15px/1.5 system-ui,Segoe UI,Arial}
+header{padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;background:#0b1020dd;position:sticky;top:0;z-index:2}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:10px 14px;border-radius:11px;cursor:pointer;font:inherit}
+button.active,button:hover{border-color:var(--accent);background:#26395e}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}
+.hero{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#182849,#121a2c);margin-bottom:22px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 5px}
+.muted{color:var(--muted)}
+.searchrow,.urlrow{display:flex;gap:9px;margin-top:18px}
+.searchrow input,.urlrow input{min-width:0;flex:1;background:#0b1324;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font:inherit}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.sectionhead h2{margin:0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.game{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:15px;display:flex;flex-direction:column;min-height:150px}
+.emoji{font-size:27px}
+.game h3{margin:8px 0 2px;font-size:16px}
+.game p{margin:0 0 13px;color:var(--muted);font-size:13px;flex:1}
+.game a{display:inline-block;text-align:center;background:#26395e;border:1px solid #3c5480;padding:8px 10px;border-radius:9px;color:white;text-decoration:none}
+.browser{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;margin-top:20px}
+.browser iframe{width:100%;height:650px;border:1px solid var(--line);border-radius:12px;background:white}
+.results{display:grid;gap:10px;margin-top:15px}
+.result{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:12px}
+.result h3{margin:0 0 5px}
+.result p{margin:0 0 10px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.notice{font-size:13px;color:var(--muted);margin-top:10px}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:600px){
+header{align-items:flex-start;flex-direction:column}
+.searchrow,.urlrow{flex-direction:column}
+.searchrow button,.urlrow button{width:100%}
+.browser iframe{height:500px}
+}
+</style>
+</head>
 <body>
-<header><div class="brand">🌐 WebProxy <span>X</span></div><nav><button class="active" data-view="games">🎮 Games</button><button data-view="web">🔎 Web search</button></nav></header>
+
+<header>
+<div class="brand">🌐 WebProxy <span>X</span></div>
+<nav>
+<button class="active" data-view="games">🎮 Games</button>
+<button data-view="web">🔎 Web search</button>
+</nav>
+</header>
+
 <main>
-<section class="hero"><h1>Your web + games hub</h1><div class="muted">Search the web, open websites, and browse a library of 45 browser-game picks.</div>
-<div class="searchrow"><input id="search" placeholder="Search games, e.g. racing or puzzle"><button id="searchBtn">Search games</button></div></section>
-<section id="gamesView">
-<div class="tabs" id="filters"><button class="active" data-filter="All">All games</button><button data-filter="Arcade">Arcade</button><button data-filter="Puzzle">Puzzle</button><button data-filter="Racing">Racing</button><button data-filter="Sports">Sports</button><button data-filter="Adventure">Adventure</button><button data-filter="Strategy">Strategy</button></div>
-<div class="sectionhead"><h2>Game library</h2><span class="muted" id="count">45 games</span></div><div class="grid" id="grid"></div>
+<section class="hero">
+<h1>Your web + games hub</h1>
+<div class="muted">Search the web, open websites, and browse 45 browser-game picks.</div>
+<div class="searchrow">
+<input id="search" placeholder="Search games, e.g. racing or puzzle">
+<button id="searchBtn">Search games</button>
+</div>
 </section>
+
+<section id="gamesView">
+<div class="tabs" id="filters">
+<button class="active" data-filter="All">All games</button>
+<button data-filter="Arcade">Arcade</button>
+<button data-filter="Puzzle">Puzzle</button>
+<button data-filter="Racing">Racing</button>
+<button data-filter="Sports">Sports</button>
+<button data-filter="Adventure">Adventure</button>
+<button data-filter="Strategy">Strategy</button>
+</div>
+<div class="sectionhead">
+<h2>Game library</h2>
+<span class="muted" id="count">45 games</span>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
 <section id="webView" class="hidden">
-<div class="browser"><h2>Web search</h2><p class="muted">Search the web or enter a website address. Search results open in a new tab.</p>
-<form class="searchrow" id="webSearch"><input id="webQuery" placeholder="Search the web"><button>Search web</button></form>
-<div class="sectionhead"><h2>Open a website</h2></div>
-<form class="urlrow" id="urlForm"><input id="url" placeholder="https://example.com"><button>Open website</button></form>
-<p class="notice">A true proxy needs a separately hosted backend. This starter page does not bypass network restrictions, and some sites prevent embedding or proxying for security reasons.</p>
-</div></section>
-</main><footer>WebProxy X · Use websites and games in accordance with their terms and your network rules.</footer>
+<div class="browser">
+<h2>🔎 Web search</h2>
+<p class="muted">Search results will appear right here inside WebProxy X.</p>
+
+<form class="searchrow" id="webSearch">
+<input id="webQuery" placeholder="Search the web">
+<button type="submit">Search web</button>
+</form>
+
+<div id="searchStatus" class="notice"></div>
+<div id="searchResults" class="results"></div>
+
+<div class="sectionhead">
+<h2>🌐 Open a website</h2>
+</div>
+
+<form class="urlrow" id="urlForm">
+<input id="url" placeholder="https://example.com">
+<button type="submit">Open website</button>
+</form>
+
+<p class="notice">Websites that allow embedding can open below. Some websites block embedded browsing.</p>
+</div>
+
+<div class="browser">
+<div class="sectionhead">
+<h2 id="browserTitle">Built-in Browser</h2>
+<button type="button" id="homeBtn">Home</button>
+</div>
+<iframe
+id="browserFrame"
+src="about:blank"
+title="WebProxy X built-in browser"
+referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+<p class="notice">If a website refuses to connect, it may block iframe embedding. This browser does not bypass those restrictions.</p>
+</div>
+</section>
+</main>
+
+<footer>WebProxy X · Browse responsibly.</footer>
+
 <script>
 const games=[
 ["2048","Puzzle","🔢","Slide tiles and combine matching numbers."],
@@ -77,12 +176,131 @@ const games=[
 ["Dress-up Studio","Adventure","👗","Create outfits and styles."],
 ["Color Sort","Puzzle","🧪","Sort colors into matching tubes."]
 ];
-const grid=document.getElementById('grid'),search=document.getElementById('search');let filter='All';
-function render(){let q=search.value.trim().toLowerCase();let shown=games.filter(g=>(filter==='All'||g[1]===filter)&&g.slice(0,4).join(' ').toLowerCase().includes(q));grid.innerHTML=shown.map(g=>`<article class="game"><div class="emoji">${g[2]}</div><h3>${g[0]}</h3><p>${g[3]}</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(g[0]+' browser game play online')}">Find & play ↗</a></article>`).join('');document.getElementById('count').textContent=shown.length+' games'}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
-document.getElementById('searchBtn').onclick=render;search.addEventListener('input',render);
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('gamesView').classList.toggle('hidden',b.dataset.view!=='games');document.getElementById('webView').classList.toggle('hidden',b.dataset.view!=='web')});
-document.getElementById('webSearch').onsubmit=e=>{e.preventDefault();let q=document.getElementById('webQuery').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')};
-document.getElementById('urlForm').onsubmit=e=>{e.preventDefault();let u=document.getElementById('url').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;try{let parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol))throw 0;window.open(parsed.href,'_blank','noopener')}catch{alert('Please enter a valid website address.')}};
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+let filter="All";
+
+function render(){
+const q=search.value.trim().toLowerCase();
+const shown=games.filter(g=>
+(filter==="All"||g[1]===filter)&&
+g.join(" ").toLowerCase().includes(q)
+);
+
+grid.innerHTML=shown.map(g=>`
+<article class="game">
+<div class="emoji">${g[2]}</div>
+<h3>${g[0]}</h3>
+<p>${g[3]}</p>
+<a target="_blank" rel="noopener"
+href="https://www.google.com/search?q=${encodeURIComponent(g[0]+" browser game play online")}">
+Find & play ↗
+</a>
+</article>`).join("");
+
+document.getElementById("count").textContent=shown.length+" games";
+}
+
+document.querySelectorAll("[data-filter]").forEach(b=>{
+b.addEventListener("click",()=>{
+document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+filter=b.dataset.filter;
 render();
-</script></body></html>
+});
+});
+
+document.getElementById("searchBtn").onclick=render;
+search.addEventListener("input",render);
+
+document.querySelectorAll("[data-view]").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll("[data-view]").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.getElementById("gamesView").classList.toggle("hidden",b.dataset.view!=="games");
+document.getElementById("webView").classList.toggle("hidden",b.dataset.view!=="web");
+};
+});
+
+const frame=document.getElementById("browserFrame");
+const title=document.getElementById("browserTitle");
+
+function openInside(url){
+try{
+const parsed=new URL(url);
+if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+frame.src=parsed.href;
+title.textContent=parsed.hostname;
+document.getElementById("browserTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}catch{
+document.getElementById("searchStatus").textContent="Please enter a valid website address.";
+}
+}
+
+document.getElementById("webSearch").onsubmit=async e=>{
+e.preventDefault();
+
+const q=document.getElementById("webQuery").value.trim();
+const status=document.getElementById("searchStatus");
+const resultsBox=document.getElementById("searchResults");
+
+if(!q)return;
+
+status.textContent="Searching...";
+resultsBox.replaceChildren();
+
+try{
+const response=await fetch("/api/search?q="+encodeURIComponent(q));
+const data=await response.json();
+
+if(!response.ok)throw new Error(data.error||"Search failed.");
+
+if(!data.results||data.results.length===0){
+status.textContent="No results found. Try another search.";
+return;
+}
+
+status.textContent="Found "+data.results.length+" results.";
+
+data.results.forEach(result=>{
+const card=document.createElement("article");
+card.className="result";
+
+const heading=document.createElement("h3");
+heading.textContent=result.title;
+
+const link=document.createElement("p");
+link.textContent=result.url;
+
+const button=document.createElement("button");
+button.type="button";
+button.textContent="Open inside WebProxy X";
+button.addEventListener("click",()=>openInside(result.url));
+
+card.append(heading,link,button);
+resultsBox.appendChild(card);
+});
+
+}catch(error){
+status.textContent=error.message||"Search is temporarily unavailable.";
+}
+};
+
+document.getElementById("urlForm").onsubmit=e=>{
+e.preventDefault();
+let url=document.getElementById("url").value.trim();
+if(!url)return;
+if(!/^https?:\/\//i.test(url))url="https://"+url;
+openInside(url);
+};
+
+document.getElementById("homeBtn").onclick=()=>{
+frame.src="about:blank";
+title.textContent="Built-in Browser";
+};
+
+render();
+</script>
+</body>
+</html>
